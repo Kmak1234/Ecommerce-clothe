@@ -7,7 +7,9 @@ export const Layout = () => {
   const { pathname } = useLocation()
 
   // the router keeps the old scroll position otherwise
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="flex min-h-screen flex-col">
