@@ -1,9 +1,11 @@
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './Layout/Layout'
+import { Checkout } from './pages/Checkout'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { ProductPage } from './pages/ProductPage'
 import { Shop } from './pages/Shop'
+import { ThankYou } from './pages/ThankYou'
 import { Wishlist } from './pages/Wishlist'
 
 export default function App() {
@@ -14,6 +16,8 @@ export default function App() {
         <Route path="shop" element={<Shop />} />
         <Route path="product/:slug" element={<ProductPage />} />
         <Route path="saved" element={<Wishlist />} />
+        <Route path="checkout" element={<Checkout />} />
+        <Route path="thank-you" element={<ThankYou />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
