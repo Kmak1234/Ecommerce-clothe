@@ -1,7 +1,9 @@
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './Layout/Layout'
+import { Article } from './pages/Article'
 import { Checkout } from './pages/Checkout'
 import { Home } from './pages/Home'
+import { Journal } from './pages/Journal'
 import { NotFound } from './pages/NotFound'
 import { ProductPage } from './pages/ProductPage'
 import { Shop } from './pages/Shop'
@@ -18,6 +20,8 @@ export default function App() {
         <Route path="saved" element={<Wishlist />} />
         <Route path="checkout" element={<Checkout />} />
         <Route path="thank-you" element={<ThankYou />} />
+        <Route path="journal" element={<Journal />} />
+        <Route path="journal/:slug" element={<Article />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

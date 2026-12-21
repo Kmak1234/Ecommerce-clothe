@@ -12,6 +12,7 @@ const links = [
   { to: '/shop', label: 'Shop' },
   { to: '/shop?show=new', label: 'New arrivals' },
   { to: '/shop?show=sale', label: 'Sale' },
+  { to: '/journal', label: 'Journal' },
 ]
 
 const iconButton = 'flex h-11 min-w-11 items-center justify-center gap-1 px-2 hover:bg-mist'
