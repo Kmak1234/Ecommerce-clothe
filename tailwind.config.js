@@ -7,7 +7,8 @@ export default {
         ink: "#17191c",
         ash: "#5d6065",
         line: "#d9d9d7",
-        mist: "#f3f3f2",
+        // same grey as the background of the cut-out product photos
+        mist: "#f6f6f6",
         stone: "#e4e3e1",
         oxblood: "#7a2230",
       },

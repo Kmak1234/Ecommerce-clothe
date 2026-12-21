@@ -88,7 +88,7 @@ export const ProductPage = () => {
             alt={`${product.name} in ${product.colour.toLowerCase()}`}
             className={
               product.smallImage
-                ? 'w-full max-w-[380px] py-10 mix-blend-multiply'
+                ? 'w-full max-w-[380px] py-10'
                 : 'aspect-[4/5] max-h-[860px] w-full object-cover'
             }
           />

@@ -13,7 +13,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
             src={product.image}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
         <QuickAdd product={product} />
