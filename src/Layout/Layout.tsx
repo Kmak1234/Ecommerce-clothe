@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { Footer } from '../components/Footer/Footer'
 import { Header } from '../components/Header/Header'
 
 export const Layout = () => {
-  const { pathname } = useLocation()
+  const { key } = useLocation()
+  const navigation = useNavigationType()
 
-  // the router keeps the old scroll position otherwise
+  // start new pages at the top, but leave back/forward and filter changes alone
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (navigation === 'PUSH') window.scrollTo(0, 0)
+  }, [key, navigation])
 
   return (
     <div className="flex min-h-screen flex-col">
