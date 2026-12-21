@@ -38,6 +38,29 @@
   .field {
     @apply h-12 w-full border border-ash/50 bg-white px-3 text-base focus:border-ink;
   }
+
+  .cart-drawer {
+    @apply m-0 ml-auto h-dvh max-h-none w-full max-w-[440px] bg-white text-ink;
+  }
+
+  .cart-drawer[open] {
+    animation: slide-in 220ms ease-out;
+  }
+
+  .cart-drawer::backdrop {
+    background: rgb(23 25 28 / 0.45);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* stop the page behind the open bag from scrolling */
+html:has(.cart-drawer[open]) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import bag from '../../assets/logo/Bag.svg'
 import logo from '../../assets/logo/Logo.svg'
+import { getTotals } from '../../store/cart'
+import { useStore } from '../../store/useStore'
 
 const links = [
   { to: '/shop', label: 'Shop' },
@@ -8,9 +11,13 @@ const links = [
   { to: '/shop?show=sale', label: 'Sale' },
 ]
 
+const iconButton = 'flex h-11 min-w-11 items-center justify-center gap-1 px-2 hover:bg-mist'
+
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  const { cart, setCartOpen } = useStore()
+  const { count } = getTotals(cart)
 
   // close the mobile menu after going to another page
   useEffect(() => setMenuOpen(false), [location])
@@ -44,6 +51,15 @@ export const Header = () => {
             {navLinks}
           </nav>
           <div className="ml-auto flex items-center gap-1">
+            <button
+              type="button"
+              className={iconButton}
+              aria-label={`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`}
+              onClick={() => setCartOpen(true)}
+            >
+              <img src={bag} alt="" className="h-5 w-5" />
+              {count > 0 && <span className="text-sm font-medium tabular-nums">{count}</span>}
+            </button>
             <button
               type="button"
               className="h-11 px-2 md:hidden"

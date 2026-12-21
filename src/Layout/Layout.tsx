@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
+import { CartDrawer } from '../components/CartDrawer/CartDrawer'
 import { Footer } from '../components/Footer/Footer'
 import { Header } from '../components/Header/Header'
 
@@ -19,6 +20,7 @@ export const Layout = () => {
         <Outlet />
       </main>
       <Footer />
+      <CartDrawer />
     </div>
   )
 }
