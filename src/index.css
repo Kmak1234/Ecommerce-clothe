@@ -1,3 +1,49 @@
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/red-hat-text";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium tracking-tight;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1400px] px-5 md:px-10;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center bg-ink px-7 font-medium text-white transition-colors hover:bg-oxblood;
+  }
+
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+
+  .field {
+    @apply h-12 w-full border border-ash/50 bg-white px-3 text-base focus:border-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
