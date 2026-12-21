@@ -36,7 +36,7 @@ export default function App(){
             img2 = "../src/assets/Plus/plus.png"
           />
           <ShopList 
-            img="../src/assets/Bag/Bag5.png" 
+            img="../src/assets/Bag/Bag4.png" 
             text="Alpaca Wool Cropped Cardigan"
             price="$158"
             img2 = "../src/assets/Plus/plus.png"
