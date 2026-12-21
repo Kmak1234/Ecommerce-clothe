@@ -7,7 +7,8 @@ import { StoreProvider } from './store/StoreProvider'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    {/* with transitions on, checkout flashes the empty bag before the thank you page */}
+    <BrowserRouter future={{ v7_startTransition: false, v7_relativeSplatPath: true }}>
       <StoreProvider>
         <App />
       </StoreProvider>
