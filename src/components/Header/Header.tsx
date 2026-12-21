@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import bag from '../../assets/logo/Bag.svg'
+import heart from '../../assets/logo/Heart.svg'
 import logo from '../../assets/logo/Logo.svg'
 import { getTotals } from '../../store/cart'
 import { useStore } from '../../store/useStore'
@@ -51,6 +52,9 @@ export const Header = () => {
             {navLinks}
           </nav>
           <div className="ml-auto flex items-center gap-1">
+            <Link to="/saved" className={iconButton} aria-label="Saved items">
+              <img src={heart} alt="" className="h-5 w-5" />
+            </Link>
             <button
               type="button"
               className={iconButton}

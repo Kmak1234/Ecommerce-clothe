@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../../data/products'
+import { HeartButton } from '../HeartButton/HeartButton'
 import { Price } from './Price'
 
 export const ProductCard = ({ product }: { product: Product }) => {
@@ -23,6 +24,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
       <p className="mt-1">
         <Price price={product.price} was={product.was} />
       </p>
+      <HeartButton product={product} className="absolute right-2 top-2 z-[1]" />
     </article>
   )
 }

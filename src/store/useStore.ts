@@ -6,6 +6,8 @@ export type Store = {
   addToCart: (slug: string, size: string) => void
   changeQty: (slug: string, size: string, qty: number) => void
   emptyCart: () => void
+  wishlist: string[]
+  toggleWish: (slug: string) => void
   cartOpen: boolean
   setCartOpen: (open: boolean) => void
 }

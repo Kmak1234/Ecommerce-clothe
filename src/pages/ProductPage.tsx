@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { HeartButton } from '../components/HeartButton/HeartButton'
 import { Price } from '../components/ProductCard/Price'
 import { ProductGrid } from '../components/ProductCard/ProductGrid'
 import { categories, findProduct, ONE_SIZE, products, type Product } from '../data/products'
@@ -57,9 +58,12 @@ const BuyForm = ({ product }: { product: Product }) => {
           Pick a size first.
         </p>
       )}
-      <button type="submit" className="btn mt-6 w-full">
-        Add to bag
-      </button>
+      <div className="mt-6 flex gap-2">
+        <button type="submit" className="btn flex-1">
+          Add to bag
+        </button>
+        <HeartButton product={product} className="!h-12 !w-12 border border-ash/50" />
+      </div>
     </form>
   )
 }
