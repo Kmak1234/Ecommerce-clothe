@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router-dom'
 import bag from '../../assets/logo/Bag.svg'
 import heart from '../../assets/logo/Heart.svg'
 import logo from '../../assets/logo/Logo.svg'
+import magnifier from '../../assets/logo/MagnifyingGlass.svg'
 import { getTotals } from '../../store/cart'
 import { useStore } from '../../store/useStore'
+import { SearchBar } from './SearchBar'
 
 const links = [
   { to: '/shop', label: 'Shop' },
@@ -16,12 +18,16 @@ const iconButton = 'flex h-11 min-w-11 items-center justify-center gap-1 px-2 ho
 
 export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
   const { cart, setCartOpen } = useStore()
   const { count } = getTotals(cart)
 
-  // close the mobile menu after going to another page
-  useEffect(() => setMenuOpen(false), [location])
+  // close the menu and search after going to another page
+  useEffect(() => {
+    setMenuOpen(false)
+    setSearchOpen(false)
+  }, [location])
 
   // NavLink ignores the query string, and half of our links only differ there
   const show = new URLSearchParams(location.search).get('show')
@@ -52,6 +58,15 @@ export const Header = () => {
             {navLinks}
           </nav>
           <div className="ml-auto flex items-center gap-1">
+            <button
+              type="button"
+              className={iconButton}
+              aria-label="Search"
+              aria-expanded={searchOpen}
+              onClick={() => setSearchOpen(!searchOpen)}
+            >
+              <img src={magnifier} alt="" className="h-5 w-5" />
+            </button>
             <Link to="/saved" className={iconButton} aria-label="Saved items">
               <img src={heart} alt="" className="h-5 w-5" />
             </Link>
@@ -74,6 +89,7 @@ export const Header = () => {
             </button>
           </div>
         </div>
+        {searchOpen && <SearchBar />}
         {menuOpen && (
           <nav aria-label="Main" className="wrap flex flex-col border-t border-line py-4 text-lg md:hidden">
             {navLinks}
