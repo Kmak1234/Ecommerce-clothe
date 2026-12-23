@@ -1,10 +1,18 @@
+import { useEffect } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { money } from '../lib/money'
 import { usePageTitle } from '../lib/usePageTitle'
+import { useStore } from '../store/useStore'
 
 export const ThankYou = () => {
   usePageTitle('Thank you')
   const order = useLocation().state as { name: string; count: number; total: number } | null
+  const { emptyCart } = useStore()
+
+  // empty the bag here, not on checkout, so checkout never shows an empty bag on the way out
+  useEffect(() => {
+    if (order) emptyCart()
+  }, [order, emptyCart])
 
   // someone opened this page without ordering anything
   if (!order) return <Navigate to="/" replace />

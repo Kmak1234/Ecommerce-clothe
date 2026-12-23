@@ -41,7 +41,7 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
           setCartOpen(true)
         },
         changeQty: (slug, size, qty) => setCart((current) => setQty(current, slug, size, qty)),
-        emptyCart: () => setCart([]),
+        emptyCart: () => setCart((current) => (current.length ? [] : current)),
         wishlist,
         toggleWish: (slug) =>
           setWishlist((current) =>

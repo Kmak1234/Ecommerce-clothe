@@ -15,7 +15,7 @@ const Field = ({ label, className, ...input }: { label: string } & InputHTMLAttr
 
 export const Checkout = () => {
   usePageTitle('Checkout')
-  const { cart, emptyCart } = useStore()
+  const { cart } = useStore()
   const navigate = useNavigate()
   const { count, subtotal, shipping, total } = getTotals(cart)
 
@@ -39,7 +39,6 @@ export const Checkout = () => {
           // a real shop would send the order to a server here
           const name = String(new FormData(e.currentTarget).get('name')).trim()
           navigate('/thank-you', { replace: true, state: { name, count, total } })
-          emptyCart()
         }}
       >
         <h1 className="text-4xl md:text-5xl">Checkout</h1>
