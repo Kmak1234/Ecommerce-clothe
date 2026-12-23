@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import hero from '../assets/editorial/hero.jpg'
 import rail from '../assets/editorial/rail.jpg'
 import readyToGo from '../assets/editorial/ready-to-go.png'

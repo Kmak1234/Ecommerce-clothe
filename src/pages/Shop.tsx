@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router'
 import { ProductGrid } from '../components/ProductCard/ProductGrid'
 import { categories, edits, products, sizeOrder, type Category, type Edit } from '../data/products'
 import { filterProducts, readFilters, type Filters } from '../lib/filterProducts'

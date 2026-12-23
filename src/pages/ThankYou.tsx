@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router'
 import { money } from '../lib/money'
 import { usePageTitle } from '../lib/usePageTitle'
 import { useStore } from '../store/useStore'

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { money } from '../../lib/money'
 import { FREE_SHIPPING_FROM, getTotals } from '../../store/cart'
 import { useStore } from '../../store/useStore'

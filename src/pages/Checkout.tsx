@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router'
 import { CartLines } from '../components/CartDrawer/CartLines'
 import { money } from '../lib/money'
 import { usePageTitle } from '../lib/usePageTitle'

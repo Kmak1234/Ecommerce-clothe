@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { findProduct } from '../../data/products'
 import { money } from '../../lib/money'
 import { MAX_QTY } from '../../store/cart'

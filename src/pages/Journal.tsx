@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { articles } from '../data/journal'
 import { usePageTitle } from '../lib/usePageTitle'
 

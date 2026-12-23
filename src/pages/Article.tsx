@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 import { articles } from '../data/journal'
 import { usePageTitle } from '../lib/usePageTitle'
 import { NotFound } from './NotFound'

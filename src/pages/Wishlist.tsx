@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { ProductGrid } from '../components/ProductCard/ProductGrid'
 import { products } from '../data/products'
 import { usePageTitle } from '../lib/usePageTitle'

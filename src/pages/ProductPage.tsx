@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 import { HeartButton } from '../components/HeartButton/HeartButton'
 import { Price } from '../components/ProductCard/Price'
 import { ProductGrid } from '../components/ProductCard/ProductGrid'
