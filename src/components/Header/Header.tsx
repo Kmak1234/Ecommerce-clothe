@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import bag from '../../assets/logo/Bag.svg'
 import heart from '../../assets/logo/Heart.svg'
@@ -25,10 +25,12 @@ export const Header = () => {
   const { count } = getTotals(cart)
 
   // close the menu and search after going to another page
-  useEffect(() => {
+  const [lastPage, setLastPage] = useState(location.key)
+  if (location.key !== lastPage) {
+    setLastPage(location.key)
     setMenuOpen(false)
     setSearchOpen(false)
-  }, [location])
+  }
 
   // NavLink ignores the query string, and half of our links only differ there
   const show = new URLSearchParams(location.search).get('show')
