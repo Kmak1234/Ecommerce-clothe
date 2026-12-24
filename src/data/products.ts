@@ -1,21 +1,21 @@
-import beltedCoat from '../assets/products/belted-coat.png'
+import beltedCoat from '../assets/products/belted-coat.jpg'
 import bikerJacket from '../assets/products/biker-jacket.jpg'
-import cableCardigan from '../assets/products/cable-cardigan.png'
 import camelWrapCoat from '../assets/products/camel-wrap-coat.jpg'
 import chambrayShirt from '../assets/products/chambray-shirt.jpg'
 import checkCoat from '../assets/products/check-coat.jpg'
+import croppedCardigan from '../assets/products/cropped-cardigan.jpg'
 import cuffedTrousers from '../assets/products/cuffed-trousers.jpg'
 import dayBackpack from '../assets/products/day-backpack.jpg'
 import embroideredBlouse from '../assets/products/embroidered-blouse.jpg'
 import fieldJacket from '../assets/products/field-jacket.jpg'
 import fringedPoncho from '../assets/products/fringed-poncho.jpg'
 import heavyTee from '../assets/products/heavy-tee.jpg'
+import leatherTote from '../assets/products/leather-tote.jpg'
 import lightBomber from '../assets/products/light-bomber.jpg'
 import loopbackSweatshirt from '../assets/products/loopback-sweatshirt.jpg'
-import phoneBag from '../assets/products/phone-bag.png'
+import phoneBag from '../assets/products/phone-bag.jpg'
 import pleatedSkirt from '../assets/products/pleated-skirt.jpg'
 import straightTrousers from '../assets/products/straight-trousers.jpg'
-import zipperTote from '../assets/products/zipper-tote.png'
 
 export const categories = {
   outerwear: 'Coats & jackets',
@@ -45,8 +45,6 @@ export type Product = {
   sizes: string[]
   soldOut?: string[]
   image: string
-  // these photos are only 252px wide, so don't blow them up
-  smallImage?: boolean
   fabric: string
   description: string
   isNew?: boolean
@@ -58,18 +56,17 @@ export const sizeOrder = ['XS', 'S', 'M', 'L', 'XL']
 
 export const products: Product[] = [
   {
-    slug: 'cable-knit-cardigan',
+    slug: 'cropped-cardigan',
     name: 'Alpaca Wool Cropped Cardigan',
     category: 'knitwear',
     price: 158,
-    colour: 'Oat',
+    colour: 'Oatmeal',
     sizes: ['XS', 'S', 'M', 'L'],
     soldOut: ['XS'],
-    image: cableCardigan,
-    smallImage: true,
+    image: croppedCardigan,
     fabric: '60% alpaca, 40% wool',
     description:
-      'A short, boxy cardigan in thick cable knit. The hem curves up at the front, so it sits well over high-waisted trousers.',
+      'A short, boxy cardigan with wide ribbed sleeves and horn-look buttons. The cropped hem sits well over high-waisted trousers.',
     isNew: true,
     edit: 'ready-to-go',
   },
@@ -88,17 +85,16 @@ export const products: Product[] = [
     edit: 'smart-chic',
   },
   {
-    slug: 'classic-zipper-tote',
-    name: 'Classic Easy Zipper Tote',
+    slug: 'classic-leather-tote',
+    name: 'Classic Leather Tote',
     category: 'bags',
     price: 156,
-    colour: 'Dark olive',
+    colour: 'Tan',
     sizes: [ONE_SIZE],
-    image: zipperTote,
-    smallImage: true,
+    image: leatherTote,
     fabric: 'Full-grain leather, cotton lining',
     description:
-      'Fits a 14 inch laptop and still closes. The handles are long enough to go over a winter coat.',
+      'Fits a 14 inch laptop with room to spare. The leather marks and darkens with use, which is the point.',
     isNew: true,
     edit: 'smart-chic',
   },
@@ -125,10 +121,9 @@ export const products: Product[] = [
     sizes: ['XS', 'S', 'M', 'L'],
     soldOut: ['L'],
     image: beltedCoat,
-    smallImage: true,
     fabric: '90% wool, 10% cashmere',
     description:
-      'A short belted coat with a big lapel. The peplum pockets give it shape even when you leave the belt undone.',
+      'A textured coat with a big lapel and a tie belt. The deep front pockets are big enough for gloves and a phone.',
     edit: 'smart-chic',
   },
   {
@@ -277,17 +272,16 @@ export const products: Product[] = [
     edit: 'smart-chic',
   },
   {
-    slug: 'concertina-phone-bag',
-    name: 'Concertina Phone Bag',
+    slug: 'leather-phone-bag',
+    name: 'Leather Phone Bag',
     category: 'bags',
     price: 124,
     colour: 'Black',
     sizes: [ONE_SIZE],
     image: phoneBag,
-    smallImage: true,
-    fabric: 'Pebbled leather',
+    fabric: 'Smooth leather',
     description:
-      'Holds a phone, cards and keys. The sides fold out like an accordion when you need to fit a bit more.',
+      'Holds a phone, cards and keys. The flap closes with a single stud, so you can open it with one hand.',
     edit: 'ready-to-go',
   },
   {

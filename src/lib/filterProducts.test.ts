@@ -5,7 +5,7 @@ import { filterProducts, readFilters } from './filterProducts'
 const search = (query: string) => filterProducts(products, readFilters(new URLSearchParams(query)))
 
 it('matches every search word in any order', () => {
-  expect(search('q=bag black').map((p) => p.slug)).toEqual(['concertina-phone-bag'])
+  expect(search('q=bag black').map((p) => p.slug)).toEqual(['leather-phone-bag'])
 })
 
 it('hides items that are sold out in the chosen size', () => {

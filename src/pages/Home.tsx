@@ -1,17 +1,16 @@
 import { Link } from 'react-router'
 import hero from '../assets/editorial/hero.jpg'
 import rail from '../assets/editorial/rail.jpg'
-import readyToGo from '../assets/editorial/ready-to-go.png'
-import smartChic from '../assets/editorial/smart-chic.png'
+import readyToGo from '../assets/editorial/ready-to-go.jpg'
+import smartChic from '../assets/editorial/smart-chic.jpg'
 import { ProductGrid } from '../components/ProductCard/ProductGrid'
-import { categories, products } from '../data/products'
+import { categories, edits, products } from '../data/products'
 import { usePageTitle } from '../lib/usePageTitle'
 
-// the edit names are already printed on these photos
 const editPhotos = [
-  { edit: 'smart-chic', image: smartChic, label: 'Shop The Smart Chic' },
-  { edit: 'ready-to-go', image: readyToGo, label: 'Shop Ready To Go' },
-]
+  { edit: 'smart-chic', image: smartChic },
+  { edit: 'ready-to-go', image: readyToGo },
+] as const
 
 export const Home = () => {
   usePageTitle()
@@ -20,15 +19,15 @@ export const Home = () => {
 
   return (
     <>
-      <section className="relative bg-[#c6c4c2]">
+      <section className="relative">
         <img
           src={hero}
-          alt="Woman in a ribbed camel roll neck carrying a tan leather bag"
+          alt="Woman in a camel roll neck jumper in front of an olive green wall"
           className="aspect-[4/3] w-full object-cover object-[35%_0] md:aspect-[1400/712] md:max-h-[820px]"
         />
-        {/* the right side of the photo is empty, so the text sits there on wide screens */}
-        <div className="wrap py-8 md:absolute md:inset-y-0 md:left-[64%] md:mx-0 md:flex md:w-[36%] md:flex-col md:items-start md:justify-center md:px-0 md:pr-10">
-          <h1 className="text-4xl lg:text-6xl">Knitwear for the cold months</h1>
+        {/* on wide screens the text sits on the empty right side of the photo */}
+        <div className="wrap py-8 md:absolute md:right-10 md:top-1/2 md:mx-0 md:w-[32%] md:max-w-md md:-translate-y-1/2 md:bg-white md:p-8">
+          <h1 className="text-4xl lg:text-5xl">Knitwear for the cold months</h1>
           <p className="mt-4 max-w-xs text-lg">Alpaca, wool and heavy cotton in colours that go with what you own.</p>
           <Link to="/shop?category=knitwear" className="btn mt-7">
             Shop knitwear
@@ -48,13 +47,16 @@ export const Home = () => {
 
       <section aria-label="Edits" className="mt-20 grid md:mt-28 md:grid-cols-2">
         {editPhotos.map((item) => (
-          <Link key={item.edit} to={`/shop?edit=${item.edit}`} className="group overflow-hidden outline-offset-[-4px]">
+          <Link key={item.edit} to={`/shop?edit=${item.edit}`} className="group relative overflow-hidden outline-offset-[-4px]">
             <img
               src={item.image}
-              alt={item.label}
+              alt=""
               loading="lazy"
               className="w-full transition-transform duration-700 group-hover:scale-[1.02]"
             />
+            <span className="absolute bottom-5 left-5 bg-white px-4 py-2 font-display text-xl font-medium group-hover:underline md:bottom-8 md:left-10">
+              {edits[item.edit]}
+            </span>
           </Link>
         ))}
       </section>
