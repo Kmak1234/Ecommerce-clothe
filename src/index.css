@@ -1,3 +1,87 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/red-hat-text";
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17191c;
+  --color-ash: #5d6065;
+  --color-line: #d9d9d7;
+  /* same grey as the background of the cut-out product photos */
+  --color-mist: #f6f6f6;
+  --color-stone: #e4e3e1;
+  --color-oxblood: #7a2230;
+
+  --font-sans: "Red Hat Text Variable", system-ui, sans-serif;
+  --font-display: "Red Hat Display Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium tracking-tight;
+    text-wrap: balance;
+  }
+
+  /* tailwind 4 leaves buttons with the default arrow */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1400px] px-5 md:px-10;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center bg-ink px-7 font-medium text-white outline-ink transition-colors hover:bg-oxblood;
+  }
+
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+
+  .field {
+    @apply h-12 w-full border border-ash/50 bg-white px-3 text-base focus:border-ink;
+  }
+
+  .cart-drawer {
+    @apply m-0 ml-auto h-dvh max-h-none w-full max-w-[440px] bg-white text-ink;
+  }
+
+  .cart-drawer[open] {
+    animation: slide-in 220ms ease-out;
+  }
+
+  .cart-drawer::backdrop {
+    background: rgb(23 25 28 / 0.45);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* stop the page behind the open bag from scrolling */
+html:has(.cart-drawer[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
