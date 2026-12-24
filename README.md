@@ -56,7 +56,11 @@ Then open http://localhost:5173.
 | `npm test` | run the fit, cart and filter tests |
 | `npm run lint` | run eslint |
 
-When you deploy it, point all paths to `index.html`, otherwise refreshing a product page gives a 404.
+## Put it online
+
+On Netlify, import the repo and deploy. The settings are in `netlify.toml`.
+
+On another host, run `npm run build`, serve the `dist` folder and point all paths to `index.html`, otherwise refreshing a product page gives a 404.
 
 ## Where things are
 

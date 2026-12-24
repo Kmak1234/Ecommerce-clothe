@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# the pages only exist in the browser, so send every path to the app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
