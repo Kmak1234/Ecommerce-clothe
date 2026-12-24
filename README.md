@@ -15,6 +15,8 @@ It is a demo: checkout takes no payment and sends nothing anywhere.
 
 ## Run it
 
+You need Node 22.22 or newer.
+
 ```sh
 npm install
 npm run dev
