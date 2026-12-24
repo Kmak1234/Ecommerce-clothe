@@ -43,7 +43,7 @@ const BuyForm = ({ product }: { product: Product }) => {
                     }}
                     className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                   />
-                  <span className="flex h-12 min-w-14 items-center justify-center border border-ash/50 px-3 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-hover:border-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-disabled:border-line peer-disabled:text-ash peer-disabled:line-through">
+                  <span className="flex h-12 min-w-14 items-center justify-center border border-ash/50 px-3 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-hover:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-disabled:border-line peer-disabled:text-ash peer-disabled:line-through">
                     {option}
                     {soldOut && <span className="sr-only"> sold out</span>}
                   </span>
@@ -62,7 +62,7 @@ const BuyForm = ({ product }: { product: Product }) => {
         <button type="submit" className="btn flex-1">
           Add to bag
         </button>
-        <HeartButton product={product} className="!h-12 !w-12 border border-ash/50" />
+        <HeartButton product={product} className="h-12! w-12! border border-ash/50" />
       </div>
     </form>
   )
