@@ -1,14 +1,39 @@
 # Ecommerce-clothe
 
-An open source clothing store front end built with React, TypeScript, Vite and Tailwind. It runs entirely in the browser, so there is no backend to set up. The shop in the demo is called Cein.
+An open source clothing store that starts with clothes you already own.
 
-It is a demo: checkout takes no payment and sends nothing anywhere.
+Size labels mean something different in every shop. Here you measure a coat, a jumper or a pair of trousers that already fits you, and every product tells you how it compares: "L fits like your coat, 1.5 cm wider in the chest".
 
-## What it does
+![A coat with a panel that compares size L with your own coat](docs/fit.jpg)
 
-- Shop page with category, size and sort filters that stay in the URL
+It is built with React, TypeScript, Vite and Tailwind and runs entirely in the browser. There is no backend, no account and no tracking, and your measurements never leave your device. The shop in the demo is called Cein. Checkout takes no payment and sends nothing anywhere.
+
+## How the fit works
+
+1. You measure a garment lying flat. One number is enough to start.
+2. Coats are compared with your coat, tops with your top, and trousers and skirts with yours. That way nobody has to guess how much room a coat needs.
+3. Each measurement has a tolerance, for example 2 cm for the chest. Within it, you would hardly notice the difference.
+4. The size with the smallest differences wins. Too tight counts double, because you can wear something a bit loose but not something too small.
+5. If your size is sold out, you get the next one that is still close. If nothing is close, it says so.
+
+All of that is in [`src/fit/fit.ts`](src/fit/fit.ts), one file with no imports that you can copy into your own shop:
+
+```ts
+import { chartFromMedium, rankSizes } from './fit'
+
+const chart = chartFromMedium({ chest: 55, shoulders: 43, sleeve: 61 }, ['S', 'M', 'L'])
+const [best] = rankSizes({ chest: 56, shoulders: 43.5, sleeve: 62 }, chart)
+
+best.size // 'L'
+best.fit // 'good'
+```
+
+The measurements and tolerances in the demo are made up to be realistic. Use your own numbers for a real shop.
+
+## What else is in it
+
+- Shop page with category, size, sort and "fits me" filters that stay in the URL
 - Search across names, colours and fabrics
-- Product pages with sizes and sold out states
 - Bag and saved items, kept in local storage
 - Checkout form with an order confirmation
 - A small journal
@@ -28,7 +53,7 @@ Then open http://localhost:5173.
 | --- | --- |
 | `npm run build` | type check and build into `dist` |
 | `npm run preview` | serve the build locally |
-| `npm test` | run the cart and filter tests |
+| `npm test` | run the fit, cart and filter tests |
 | `npm run lint` | run eslint |
 
 When you deploy it, point all paths to `index.html`, otherwise refreshing a product page gives a 404.
@@ -37,6 +62,7 @@ When you deploy it, point all paths to `index.html`, otherwise refreshing a prod
 
 ```
 src/
+  fit/         size comparison, units
   data/        products and journal articles
   store/       cart logic, saved items
   lib/         filters, price formatting
@@ -44,7 +70,7 @@ src/
   pages/       one file per page
 ```
 
-To add a product, put a photo in `src/assets/products` and add an entry to `src/data/products.ts`. Free shipping and the shipping price are at the top of `src/store/cart.ts`.
+To add a product, put a photo in `src/assets/products` and add an entry to `src/data/products.ts`. Give it the measurements of size M and the other sizes are worked out from that. Free shipping and the shipping price are at the top of `src/store/cart.ts`.
 
 ## Contributing
 
