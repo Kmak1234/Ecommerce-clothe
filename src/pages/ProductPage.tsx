@@ -86,11 +86,7 @@ export const ProductPage = () => {
           <img
             src={product.image}
             alt={`${product.name} in ${product.colour.toLowerCase()}`}
-            className={
-              product.smallImage
-                ? 'w-full max-w-[380px] py-10'
-                : 'aspect-[4/5] max-h-[860px] w-full object-cover'
-            }
+            className="aspect-[4/5] max-h-[860px] w-full object-cover"
           />
         </div>
         <div className="px-5 py-8 md:px-10 md:py-14 lg:px-16">

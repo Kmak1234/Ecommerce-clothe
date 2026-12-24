@@ -1,6 +1,6 @@
-# Cein
+# Ecommerce-clothe
 
-A small online clothing store built with React, TypeScript, Vite and Tailwind. It runs entirely in the browser, so there is no backend to set up.
+An open source clothing store front end built with React, TypeScript, Vite and Tailwind. It runs entirely in the browser, so there is no backend to set up. The shop in the demo is called Cein.
 
 It is a demo: checkout takes no payment and sends nothing anywhere.
 
@@ -46,10 +46,14 @@ src/
 
 To add a product, put a photo in `src/assets/products` and add an entry to `src/data/products.ts`. Free shipping and the shipping price are at the top of `src/store/cart.ts`.
 
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to get started, and [ROADMAP.md](ROADMAP.md) has a list of ideas to pick from.
+
 ## Photos
 
-The `.jpg` files in `src/assets/products`, plus `rail`, `folded` and `hangers` in `src/assets/editorial`, are from [Unsplash](https://unsplash.com/license). The other photos came with the original design. Replace them if you use this for a real shop.
+All photos are from [Unsplash](https://unsplash.com/license). [CREDITS.md](CREDITS.md) names the photographers we have on record. Replace the photos if you use this for a real shop.
 
 ## License
 
-The code is [MIT](LICENSE). The photos are not covered by it.
+The code is [MIT](LICENSE). The photos are not covered by it, they stay under the Unsplash license.

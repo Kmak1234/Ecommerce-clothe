@@ -30,6 +30,6 @@ describe('cart', () => {
     expect(cleanCart(saved)).toEqual([tee])
     expect(cleanCart('nonsense')).toEqual([])
     // XS is sold out in this one
-    expect(cleanCart([{ slug: 'cable-knit-cardigan', size: 'XS', qty: 1 }])).toEqual([])
+    expect(cleanCart([{ slug: 'cropped-cardigan', size: 'XS', qty: 1 }])).toEqual([])
   })
 })
