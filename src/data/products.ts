@@ -16,6 +16,7 @@ import loopbackSweatshirt from '../assets/products/loopback-sweatshirt.jpg'
 import phoneBag from '../assets/products/phone-bag.jpg'
 import pleatedSkirt from '../assets/products/pleated-skirt.jpg'
 import straightTrousers from '../assets/products/straight-trousers.jpg'
+import type { Measurements } from '../fit/fit'
 
 export const categories = {
   outerwear: 'Coats & jackets',
@@ -44,6 +45,8 @@ export type Product = {
   colour: string
   sizes: string[]
   soldOut?: string[]
+  // size M lying flat, in cm. The other sizes are worked out from it
+  medium?: Measurements
   image: string
   fabric: string
   description: string
@@ -63,6 +66,7 @@ export const products: Product[] = [
     colour: 'Oatmeal',
     sizes: ['XS', 'S', 'M', 'L'],
     soldOut: ['XS'],
+    medium: { chest: 56, shoulders: 48, sleeve: 52 },
     image: croppedCardigan,
     fabric: '60% alpaca, 40% wool',
     description:
@@ -77,6 +81,7 @@ export const products: Product[] = [
     price: 420,
     colour: 'Camel',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    medium: { chest: 55, shoulders: 43, sleeve: 61 },
     image: camelWrapCoat,
     fabric: '80% wool, 20% polyamide',
     description:
@@ -120,6 +125,7 @@ export const products: Product[] = [
     colour: 'Taupe',
     sizes: ['XS', 'S', 'M', 'L'],
     soldOut: ['L'],
+    medium: { chest: 52, shoulders: 41, sleeve: 61 },
     image: beltedCoat,
     fabric: '90% wool, 10% cashmere',
     description:
@@ -135,6 +141,7 @@ export const products: Product[] = [
     colour: 'Navy check',
     sizes: ['S', 'M', 'L'],
     soldOut: ['S'],
+    medium: { chest: 54, shoulders: 43, sleeve: 61 },
     image: checkCoat,
     fabric: '70% wool, 30% polyester',
     description:
@@ -147,6 +154,7 @@ export const products: Product[] = [
     price: 480,
     colour: 'Black',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    medium: { chest: 48, shoulders: 39, sleeve: 62 },
     image: bikerJacket,
     fabric: '100% lambskin, viscose lining',
     description:
@@ -159,6 +167,7 @@ export const products: Product[] = [
     price: 210,
     colour: 'Olive',
     sizes: ['S', 'M', 'L', 'XL'],
+    medium: { chest: 58, shoulders: 47, sleeve: 60 },
     image: fieldJacket,
     fabric: '100% cotton canvas',
     description:
@@ -174,6 +183,7 @@ export const products: Product[] = [
     colour: 'Rust',
     sizes: ['S', 'M', 'L', 'XL'],
     soldOut: ['XL'],
+    medium: { chest: 57, shoulders: 46, sleeve: 61 },
     image: lightBomber,
     fabric: '100% recycled nylon',
     description:
@@ -186,6 +196,7 @@ export const products: Product[] = [
     price: 88,
     colour: 'White',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    medium: { chest: 56, shoulders: 52, sleeve: 55 },
     image: loopbackSweatshirt,
     fabric: '100% organic cotton',
     description:
@@ -199,6 +210,7 @@ export const products: Product[] = [
     price: 42,
     colour: 'White',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    medium: { chest: 51, shoulders: 43 },
     image: heavyTee,
     fabric: '100% organic cotton, 220 gsm',
     description:
@@ -212,6 +224,7 @@ export const products: Product[] = [
     was: 98,
     colour: 'White floral',
     sizes: ['XS', 'S', 'M', 'L'],
+    medium: { chest: 54, shoulders: 42 },
     image: embroideredBlouse,
     fabric: '100% cotton',
     description:
@@ -224,6 +237,7 @@ export const products: Product[] = [
     price: 84,
     colour: 'Mid blue',
     sizes: ['XS', 'S', 'M', 'L'],
+    medium: { chest: 52, shoulders: 41 },
     image: chambrayShirt,
     fabric: '100% cotton',
     description:
@@ -237,6 +251,7 @@ export const products: Product[] = [
     price: 118,
     colour: 'Ink',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    medium: { waist: 37, hips: 50, inseam: 78 },
     image: straightTrousers,
     fabric: '98% cotton, 2% elastane',
     description:
@@ -252,6 +267,7 @@ export const products: Product[] = [
     colour: 'Dusty pink',
     sizes: ['XS', 'S', 'M', 'L'],
     soldOut: ['XS'],
+    medium: { waist: 35, hips: 54, inseam: 68 },
     image: cuffedTrousers,
     fabric: '100% viscose crepe',
     description:
@@ -264,6 +280,7 @@ export const products: Product[] = [
     price: 126,
     colour: 'Pale blush',
     sizes: ['XS', 'S', 'M', 'L'],
+    medium: { waist: 35, hips: 56 },
     image: pleatedSkirt,
     fabric: '100% recycled polyester',
     description:
