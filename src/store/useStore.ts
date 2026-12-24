@@ -1,4 +1,6 @@
 import { createContext, useContext } from 'react'
+import type { FitProfile } from '../fit/productFit'
+import type { Unit } from '../fit/units'
 import type { CartLine } from './cart'
 
 export type Store = {
@@ -8,6 +10,10 @@ export type Store = {
   emptyCart: () => void
   wishlist: string[]
   toggleWish: (slug: string) => void
+  fit: FitProfile
+  setFit: (fit: FitProfile) => void
+  unit: Unit
+  setUnit: (unit: Unit) => void
   cartOpen: boolean
   setCartOpen: (open: boolean) => void
 }
