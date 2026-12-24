@@ -12,6 +12,7 @@ const links = [
   { to: '/shop', label: 'Shop' },
   { to: '/shop?show=new', label: 'New arrivals' },
   { to: '/shop?show=sale', label: 'Sale' },
+  { to: '/fit', label: 'My fit' },
   { to: '/journal', label: 'Journal' },
 ]
 

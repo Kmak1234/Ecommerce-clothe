@@ -23,10 +23,10 @@ export const articles = [
     alt: 'Jackets and a felt hat hanging on a black rail',
     intro: 'The quickest way to get the right size online is already hanging in your wardrobe.',
     paragraphs: [
-      'Take a coat that fits you well and lay it flat with the buttons done up. Measure straight across from armpit to armpit, then double it. That is the chest measurement to compare against.',
+      'Take a coat that fits you well and lay it flat with the buttons done up. Measure straight across from armpit to armpit. There is no need to double it, because our measurements are taken flat as well.',
       'Next, measure across the back from one shoulder seam to the other. This one matters most, because shoulders are the hardest part for a tailor to change.',
       'For sleeves, go from the shoulder seam to the cuff. An inch too long is easy to fix. An inch too short is not.',
-      'If you plan to wear knitwear underneath, look for two to four extra inches in the chest.',
+      'Put the numbers in under My fit, and every coat in the shop will tell you how it compares. If you plan to wear knitwear underneath, measure a coat that already has room for it.',
     ],
   },
   {

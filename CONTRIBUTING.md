@@ -16,6 +16,8 @@ For something big, open an issue first so we can agree on the approach. [ROADMAP
 
 - Keep it running without a backend, an account or an API key. Anything that needs one should be optional.
 - Keep pull requests to one thing each.
-- Cart and filter logic lives in plain functions in `src/store` and `src/lib`. Please add a test when you change them.
+- Fit, cart and filter logic lives in plain functions in `src/fit`, `src/store` and `src/lib`. Please add a test when you change them.
+- Keep `src/fit/fit.ts` free of imports, so other shops can copy it.
+- Measurements stay on the device. Please don't send them anywhere.
 - Everything should work with a keyboard and on a phone.
 - Only add photos you are allowed to share, and list them in [CREDITS.md](CREDITS.md).

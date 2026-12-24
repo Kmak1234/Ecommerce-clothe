@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router'
 import { Layout } from './Layout/Layout'
 import { Article } from './pages/Article'
 import { Checkout } from './pages/Checkout'
+import { FitPage } from './pages/FitPage'
 import { Home } from './pages/Home'
 import { Journal } from './pages/Journal'
 import { NotFound } from './pages/NotFound'
@@ -17,6 +18,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="shop" element={<Shop />} />
         <Route path="product/:slug" element={<ProductPage />} />
+        <Route path="fit" element={<FitPage />} />
         <Route path="saved" element={<Wishlist />} />
         <Route path="checkout" element={<Checkout />} />
         <Route path="thank-you" element={<ThankYou />} />

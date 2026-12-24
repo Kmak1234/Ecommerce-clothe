@@ -6,6 +6,8 @@ export type Filters = {
   show: string
   size: string
   sort: string
+  // '1' shows only what fits, see Shop.tsx
+  fits: string
   q: string
 }
 
@@ -17,6 +19,7 @@ export function readFilters(params: URLSearchParams): Filters {
     show: get('show'),
     size: get('size'),
     sort: get('sort'),
+    fits: get('fits'),
     q: get('q').trim(),
   }
 }

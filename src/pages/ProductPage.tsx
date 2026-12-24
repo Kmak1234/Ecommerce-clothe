@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { FitPanel } from '../components/FitPanel/FitPanel'
 import { HeartButton } from '../components/HeartButton/HeartButton'
 import { Price } from '../components/ProductCard/Price'
 import { ProductGrid } from '../components/ProductCard/ProductGrid'
@@ -58,6 +59,14 @@ const BuyForm = ({ product }: { product: Product }) => {
           Pick a size first.
         </p>
       )}
+      <FitPanel
+        product={product}
+        size={size}
+        onPick={(picked) => {
+          setSize(picked)
+          setError(false)
+        }}
+      />
       <div className="mt-6 flex gap-2">
         <button type="submit" className="btn flex-1">
           Add to bag
@@ -82,11 +91,11 @@ export const ProductPage = () => {
   return (
     <>
       <div className="grid md:grid-cols-[3fr_2fr]">
-        <div className="flex items-center justify-center bg-mist md:min-h-[640px]">
+        <div>
           <img
             src={product.image}
             alt={`${product.name} in ${product.colour.toLowerCase()}`}
-            className="aspect-[4/5] max-h-[860px] w-full object-cover"
+            className="aspect-[4/5] max-h-[860px] w-full bg-mist object-cover"
           />
         </div>
         <div className="px-5 py-8 md:px-10 md:py-14 lg:px-16">

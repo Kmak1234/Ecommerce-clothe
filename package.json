@@ -36,5 +36,5 @@
   "engines": {
     "node": ">=22.22.0"
   },
-  "description": "Open source clothing store front end built with React, TypeScript and Tailwind"
+  "description": "Open source clothing store that finds your size by comparing with clothes you already own"
 }
