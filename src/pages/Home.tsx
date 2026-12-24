@@ -27,11 +27,16 @@ export const Home = () => {
         />
         {/* on wide screens the text sits on the empty right side of the photo */}
         <div className="wrap py-8 md:absolute md:right-10 md:top-1/2 md:mx-0 md:w-[32%] md:max-w-md md:-translate-y-1/2 md:bg-white md:p-8">
-          <h1 className="text-4xl lg:text-5xl">Knitwear for the cold months</h1>
-          <p className="mt-4 max-w-xs text-lg">Alpaca, wool and heavy cotton in colours that go with what you own.</p>
-          <Link to="/shop?category=knitwear" className="btn mt-7">
-            Shop knitwear
-          </Link>
+          <h1 className="text-4xl lg:text-5xl">Start with clothes that already fit</h1>
+          <p className="mt-4 max-w-xs text-lg">Measure a few things you own and see how every piece here compares, size by size.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/fit" className="btn">
+              Add your clothes
+            </Link>
+            <Link to="/shop" className="link py-2">
+              Browse the shop
+            </Link>
+          </div>
         </div>
       </section>
 
